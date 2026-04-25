@@ -6,7 +6,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WebhookController;
 
 Route::get('/', function () {
-    return redirect('/dashboard');
+    return \Inertia\Inertia::render('Landing');
 });
 
 Route::middleware(['clerk'])->group(function () {
@@ -17,6 +17,9 @@ Route::middleware(['clerk'])->group(function () {
 
     Route::get('/transfer', [TransactionController::class, 'showTransfer'])->name('transfer.show');
     Route::post('/transfer', [TransactionController::class, 'transfer'])->name('transfer.process');
+
+    Route::get('/withdraw', [TransactionController::class, 'showWithdraw'])->name('withdraw.show');
+    Route::post('/withdraw', [TransactionController::class, 'withdraw'])->name('withdraw.process');
 });
 
 // Stripe Webhook (should not have auth middleware, but we'll exclude CSRF via bootstrap or config)

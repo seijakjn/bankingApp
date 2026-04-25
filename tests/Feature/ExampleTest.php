@@ -10,11 +10,10 @@ class ExampleTest extends TestCase
     /**
      * A basic test example.
      */
-    public function test_the_application_redirects_to_dashboard(): void
+    public function test_the_application_returns_landing_page(): void
     {
         $response = $this->get('/');
 
-        $response->assertStatus(302);
-        $response->assertRedirect('/dashboard');
+        $response->assertStatus(200);
     }
 }
