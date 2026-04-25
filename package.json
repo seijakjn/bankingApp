@@ -17,6 +17,7 @@
         "@clerk/clerk-react": "^5.61.6",
         "@inertiajs/react": "^3.0.3",
         "@vitejs/plugin-react": "^6.0.1",
+        "axios": "^1.15.2",
         "react": "^19.2.5",
         "react-dom": "^19.2.5",
         "stripe": "^22.0.2"

@@ -51,6 +51,14 @@ services:
             retries: 3
             timeout: 5s
 
+    stripe:
+        image: 'stripe/stripe-cli:latest'
+        command: "listen --api-key ${STRIPE_SECRET} --forward-to host.docker.internal:8000/webhook/stripe"
+        extra_hosts:
+            - 'host.docker.internal:host-gateway'
+        networks:
+            - sail
+
 networks:
     sail:
         driver: bridge

@@ -11,7 +11,7 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $account = $user->accounts()->first();
+        $account = $user ? $user->accounts()->first() : null;
 
         $transactions = $account
             ? $account->transactions()->orderBy('created_at', 'desc')->take(10)->get()

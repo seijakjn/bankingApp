@@ -1,19 +1,20 @@
-import React from 'react';
-import { useUser, SignOutButton } from '@clerk/clerk-react';
+import { useUser, SignOutButton, SignedIn, SignedOut, RedirectToSignIn } from '@clerk/clerk-react';
 import { Link } from '@inertiajs/react';
 
 export default function Dashboard({ account, transactions }) {
-    const { user } = useUser();
+    const { isLoaded, isSignedIn, user } = useUser();
 
-    if (!user) return <div className="p-8">Loading Clerk Auth...</div>;
+    if (!isLoaded) return <div className="p-8">Loading Clerk Auth...</div>;
 
     return (
-        <div className="flex h-screen bg-gray-100">
+        <>
+            <SignedIn>
+                <div className="flex h-screen bg-gray-100">
             {/* Sidebar */}
             <div className="w-64 bg-white shadow-md">
                 <div className="p-6">
                     <h2 className="text-2xl font-bold text-gray-800">Bank MVP</h2>
-                    <p className="text-sm text-gray-500 mt-2">{user.primaryEmailAddress?.emailAddress}</p>
+                    <p className="text-sm text-gray-500 mt-2">{user?.primaryEmailAddress?.emailAddress}</p>
                 </div>
                 <nav className="mt-6">
                     <Link href="/dashboard" className="block py-2 px-6 bg-gray-200 text-gray-700 hover:bg-gray-300 font-medium">
@@ -90,6 +91,11 @@ export default function Dashboard({ account, transactions }) {
                     </div>
                 </div>
             </div>
-        </div>
+            </div>
+            </SignedIn>
+            <SignedOut>
+                <RedirectToSignIn />
+            </SignedOut>
+        </>
     );
 }
