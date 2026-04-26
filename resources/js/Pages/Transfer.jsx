@@ -36,6 +36,9 @@ export default function Transfer({ flash }) {
                             <Link href="/transfer" className="block py-2 px-6 bg-gray-200 text-gray-700 hover:bg-gray-300 font-medium">
                                 Transfer
                             </Link>
+                            <Link href="/withdraw" className="block py-2 px-6 text-gray-600 hover:bg-gray-200 hover:text-gray-800">
+                                Withdraw
+                            </Link>
                         </nav>
                     </div>
 

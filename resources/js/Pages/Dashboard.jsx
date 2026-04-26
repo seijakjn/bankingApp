@@ -26,6 +26,9 @@ export default function Dashboard({ account, transactions }) {
                     <Link href="/transfer" className="block py-2 px-6 text-gray-600 hover:bg-gray-200 hover:text-gray-800">
                         Transfer
                     </Link>
+                    <Link href="/withdraw" className="block py-2 px-6 text-gray-600 hover:bg-gray-200 hover:text-gray-800">
+                        Withdraw
+                    </Link>
                 </nav>
                 <div className="absolute bottom-0 w-64 p-6">
                     <SignOutButton>

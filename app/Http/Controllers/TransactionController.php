@@ -105,4 +105,49 @@ class TransactionController extends Controller
             return back()->with('error', $e->getMessage() ?: 'Transfer failed. Please try again.');
         }
     }
+
+    public function showWithdraw()
+    {
+        return Inertia::render('Withdraw');
+    }
+
+    public function withdraw(Request $request, StripeService $stripeService)
+    {
+        $request->validate([
+            'amount' => 'required|numeric|min:1',
+        ]);
+
+        $user = Auth::user();
+        $account = $user->accounts()->first();
+
+        if (!$account) {
+            return back()->with('error', 'No valid account found.');
+        }
+
+        try {
+            DB::transaction(function () use ($account, $request, $stripeService) {
+                $lockedAccount = \App\Models\Account::where('id', $account->id)->lockForUpdate()->first();
+
+                if (!$lockedAccount || $lockedAccount->balance < $request->amount) {
+                    throw new \Exception('Insufficient funds.');
+                }
+
+                // Process with Stripe first
+                $stripeService->processWithdrawal($lockedAccount, $request->amount);
+
+                // Deduct from account
+                $lockedAccount->decrement('balance', $request->amount);
+                $lockedAccount->transactions()->create([
+                    'amount' => $request->amount,
+                    'status' => 'completed',
+                    'description' => 'Withdrawal via Stripe',
+                    'type' => 'withdrawal',
+                ]);
+            });
+
+            return back()->with('success', 'Withdrawal completed successfully.');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage() ?: 'Withdrawal failed. Please try again.');
+        }
+    }
 }

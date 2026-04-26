@@ -95,4 +95,31 @@ class StripeService
             throw new \Exception('Failed to create Checkout Session: ' . $e->getMessage());
         }
     }
+
+    /**
+     * Process a withdrawal (payout) to the customer.
+     * Note: In a real world scenario, this would likely involve creating a transfer
+     * to a connected Stripe account or issuing a payout to a linked bank account.
+     * For this MVP, we will simulate a payout or use the Stripe Payout API if configured.
+     *
+     * @param Account $account
+     * @param float $amount Amount in dollars
+     * @return bool
+     */
+    public function processWithdrawal(Account $account, float $amount): bool
+    {
+        // For MVP purposes, since creating real payouts requires complex Stripe Connect setup
+        // and verified external bank accounts, we will simulate the success of this operation.
+        // If we wanted to use actual payouts:
+        // $this->stripe->payouts->create([
+        //     'amount' => (int)($amount * 100),
+        //     'currency' => 'usd',
+        // ]);
+
+        // Ensure customer exists
+        $this->getOrCreateCustomer($account->user);
+
+        // Simulate successful Stripe API call
+        return true;
+    }
 }
