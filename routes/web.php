@@ -4,9 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\WebhookController;
+use Inertia\Inertia;
 
 Route::get('/', function () {
-    return redirect('/dashboard');
+    return Inertia::render('Welcome');
 });
 
 Route::middleware(['clerk'])->group(function () {
